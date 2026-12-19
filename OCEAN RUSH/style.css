@@ -1,0 +1,345 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* ========== VARIABLES COLOR MATE ========= */
+:root {
+
+    --font-color: white;
+}
+
+/* ========== SECTION HIDE KARVA MATE ============ */
+.hidden {
+    display: none;
+}
+
+/* ================= UNIVERSEL SELECTOR MA CHANGE KARVA MATE */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family: "Press Start 2P", system-ui;
+    color: var(--font-color);
+
+}
+
+html {
+    overflow-x: hidden;
+    /* x axis par bahr ni nikadi jaay tena mate  */
+}
+
+body {
+    /* width: 100vw; */
+    /* because jo aapde width aapiye to x side je che te overflow thase aapde height aapiye atle width puri cover thai j jay */
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    overscroll-behavior-x: none;
+
+    touch-action: pan-y pinch-zoom;
+
+    /* What each line does :
+
+1. overflow-x: hidden on html and body
+
+overflow-x is about the sideways direction (x is left and right).
+hidden means "if anything goes outside the screen sideways, hide it and don't allow scrolling there".
+I put it on html and body both, because on some phones, if you set it only on the body, the browser still lets the html scroll sideways. I had removed this in my last version, which was my mistake.
+
+2. overscroll-behavior-x: none
+
+"Overscroll" is what happens when you drag past the edge of the page. On phones the page stretches or bounces a little.
+none on the x direction means "no bounce or stretch when dragging sideways".
+
+3. touch-action: pan-y pinch-zoom
+
+touch-action tells the browser what finger movements are allowed on this element.
+pan-y allows dragging up and down (y is up and down), and pinch-zoom allows zooming with two fingers.
+Because pan-x is not in the list, sideways dragging is not allowed at all.
+Important: don't forget what the earlier fixes did
+
+Those lines are the final polish. The bigger fixes from before are still needed:
+
+Fix	Problem it solved
+clamp(1.5rem, 9vw, 8rem) and no media query	The wide font was making the page wider than the phone screen
+body::before with position: fixed and inset: 0	The background image stays fixed on mobile too
+min-height instead of height / no width: 100vw on body	No hidden extra width, and the body can grow */
+
+}
+
+body::before {
+    content: "";
+    /* before lakhe atle content lakhvu farjayaat che  */
+    position: fixed;
+    /* postion fixed kariye atle aapdu background choti jaay screeen par */
+    inset: 0px;
+    /* inset atle left right top bottom combine ,inset 0 kairye atle aakhi scrreen cover thai jay  */
+    z-index: -2;
+    /* zindex -2 kari kamke to aapdu je ocean rush text che te pahela aavi jay screen par ne background imapge pachad chalyi jaay  */
+
+    background-image: url(images/underwater-gif.gif);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    /* overflow-y: hidden; */
+}
+
+/* TITAL AKA BANNER BANAVA MATE NE TENE CENTER LAVA MATE */
+
+.banner {
+
+    width: 70vw;
+    height: 50vh;
+    margin: auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    gap: 40px 0px;
+}
+
+/* ======= OCEAN RUSH NE RESPONSIVE BANAVA NE SIZE AAPVA */
+
+.tital {
+    font-size: clamp(2rem, 18vw, 9rem);
+    margin-top: clamp(40px, 20vh, 50px);
+
+    text-align: center;
+}
+
+/*  ========= FORM MATE CSS AAPVA */
+.user-input {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px 0px;
+
+    margin-top: clamp(40px, 20vh, 50px);
+
+    text-align: center;
+}
+
+/* ======== INPUT NE STYLE KARVA */
+input {
+    font-size: clamp(1rem, 4vh, 1.3rem);
+    color: var(--font-color);
+
+    width: clamp(13rem, 40vw, 30rem);
+    height: clamp(2rem, 10vh, 5rem);
+    background: none;
+    border: 2px solid white;
+    text-align: center;
+}
+
+input::placeholder {
+    color: rgb(194, 191, 191);
+    text-align: center;
+    background: none;
+}
+
+/* === JS THI JE WARING AAPIYE TENE STYLE KARVA */
+.warning {
+    font-size: clamp(1rem, 4vh, 1.1rem);
+}
+
+/* ======== HEADINGS AAPVA NANA NANA */
+.headings {
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+/* ======= JS THI KOI MESSAGE PRINT KARAVIYE TENE STYLE KARVA */
+.message {
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+/* SELECT NE STYLE KARVA */
+
+select {
+    width: clamp(13rem, 40vw, 30rem);
+    height: clamp(2rem, 10vh, 3rem);
+
+    background: none;
+    border: 2px solid var(--font-color);
+    color: var(--font-color);
+
+    text-align: center;
+}
+
+option {
+    background-color: #0b3a66;
+}
+
+/* ========= RACTANGLE JE CHE TE BASICALLY RECTANGLE BATAVE JENI ANDAR BASICALLY AAPDA BADHA TEXT AAVSE */
+
+.rectangle {
+    min-height: 4rem;
+    /* was: height: clamp(3rem, 20vh, 4rem) */
+    width: 70vw;
+    margin: auto;
+    margin-top: 10px;
+    margin-bottom: 10px;
+
+    border: 2px solid var(--font-color);
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.time_text,
+.score {
+    text-align: center;
+    line-height: 1.6;
+    font-size: clamp(0.7rem, 2.5vw, 1.5rem);
+}
+
+/* ==== GAME PLAY MAA BASICALLY AAPDI GAME CHALSE */
+
+.game_play {
+    width: 70vw;
+    margin: auto;
+    margin-top: 10px;
+
+    height: clamp(100px, 70vh, 60rem);
+
+    border: 2px solid var(--font-color);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    /* the box becomes the "map" for the fish */
+    overflow: hidden;
+    /* fish can't poke outside it */
+}
+
+.fish {
+    position: absolute;
+    width: clamp(40px, 8vw, 80px);
+    cursor: pointer;
+    visibility: hidden;
+    /* new: invisible until JS places it */
+}
+
+/* ==== BAHDA BUTTON NI STYLE AND BUTTON PAR HOVER LAGAVA  */
+
+.button_style {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+    transition: transform 0.3s ease-out;
+}
+
+.button_style:hover {
+    transform: scale(1.1)
+}
+
+.pause_message {
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+}
+
+.result {
+    font-size: clamp(1rem, 4vw, 1.8rem);
+}
+
+/* ===== SCORECARD SCREEN (SCREEN 4) ===== */
+
+/* the whole screen is a column: title + results on top, credits pushed to the bottom */
+.score_page:not(.hidden) {
+    /* :not(.hidden) so this display:flex never overrides the .hidden class */
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.score_page .banner {
+    height: auto;
+    /* shrink to the size of the title instead of 50vh */
+    margin: clamp(30px, 9vh, 90px) auto 0;
+}
+
+.score_page .headings {
+    text-align: center;
+    /* keeps GAME OVER centered when it wraps on small screens */
+}
+
+.score_page .user-input {
+    margin-top: clamp(24px, 7vh, 70px);
+    gap: clamp(14px, 3vh, 26px) 0px;
+}
+
+#play_again {
+    margin-top: clamp(16px, 4vh, 40px);
+    margin-bottom: 30px;
+}
+
+/* ===== CREDITS FOOTER ===== */
+
+.credits {
+    margin-top: auto;
+    /* pushes the footer to the bottom of the screen */
+    width: 70vw;
+    padding: 18px 0 20px;
+    border-top: 2px solid var(--font-color);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    text-align: center;
+    font-size: clamp(1rem, 1.5vw, 5rem);
+    line-height: 1.8;
+}
+
+.credits p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 14px;
+}
+
+.credits .credits_name {
+    font-size: clamp(0.6rem, 1.8vw, 0.85rem);
+}
+
+/* labels like MUSIC and SFX are slightly dimmer than the links */
+.credits .credits_label {
+    opacity: 0.65;
+}
+
+.credits a {
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.credits a:hover {
+    opacity: 0.7;
+}
+
+/* ===== TIME NE SCORE PROPER NAI AAVTU HATU NANI SCREEN MA ATLE AENA MATE AA MEDIA QUERY */
+@media screen and (max-width : 350px) {
+
+    .rectangle {
+        flex-direction: column;
+    }
+}
+
+
+/* BO NANI SCREEN MAA GAME PLAY NU BOX BO MOTU THAI JATU HATU JETHI SCROLLL KARVU PADTU HATU BO VADHARE  */
+@media screen and (max-height: 680px) {
+    .game_play {
+
+        height: clamp(100px, 70vh, 40rem);
+    }
+}
