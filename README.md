@@ -55,7 +55,7 @@ You can pause or reset the game any time with the buttons below the game box.
 - **Creatures flashed in the top-left corner before jumping to their place.** I set them to `visibility: hidden` in CSS and made them visible only after they were positioned. I used `visibility` and not `display: none`, because a `display: none` element has no size to measure.
 - **The game crashed when the page loaded.** I was reading the level settings before the player had chosen a level, so I moved that step into the level button's click handler.
 - **Pause needed to stop two timers at once.** The countdown and the creature spawner each run on their own timer. I stored both timer ids and put start and stop into separate functions, so pause, resume, reset and game over can all reuse them.
-- - **Creatures appeared late on mobile.** My background GIF was 13.5 MB, and on mobile data it delayed the small creature images, which were only downloaded the first time each one appeared. I replaced the GIF with a 1.6 MB animated WebP with the same look and loop, shrank the favicon and logo, and added a small preload loop in JavaScript so all the creature images download as soon as the page opens.
+- **Creatures appeared late on mobile.** My background GIF was 13.5 MB, and on mobile data it delayed the small creature images, which were only downloaded the first time each one appeared. I replaced the GIF with a 1.6 MB animated WebP with the same look and loop, shrank the favicon and logo, and added a small preload loop in JavaScript so all the creature images download as soon as the page opens.
 
 ## Credits
 
