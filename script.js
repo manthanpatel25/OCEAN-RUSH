@@ -159,6 +159,12 @@ const fish_type = [
     }
 ];
 
+// page load thay tyare j badhi fish ni image download kari le, jethi fish spawn thay tyare delay na thay
+fish_type.forEach((type) => {
+    const img = new Image();
+    img.src = type.src;
+});
+
 // game_arena maa basically aapda creature spawn thase 
 const game_arena = document.querySelector(".game_play");
 // game pause kariye tyare game paused te message show karva mate
