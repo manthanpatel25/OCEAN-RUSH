@@ -78,7 +78,7 @@ body::before {
     z-index: -2;
     /* zindex -2 kari kamke to aapdu je ocean rush text che te pahela aavi jay screen par ne background imapge pachad chalyi jaay  */
 
-    background-image: url(images/underwater-gif.gif);
+    background-image: url(images/underwater.webp);
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
