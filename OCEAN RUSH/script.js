@@ -1,8 +1,7 @@
-// ============= badha button je aapde page change karva use karsu tee ================= 
+// ============= button je aapde page change karva use karsu tee ================= 
 
 const start_btn = document.querySelector("#start_btn");
 const game_btn = document.querySelector("#game_btn");
-
 
 // amuk message je aapde print karva hoi screen par tena mate 
 let username = " ";
@@ -13,18 +12,6 @@ const message = document.querySelector(".message");
 const intro_page = document.querySelector(".intro_page");
 const level_page = document.querySelector(".level_page");
 const game_page = document.querySelector(".game_page");
-
-// aa DEV_MODE je che te temporary che ke jethi jyare hu screeen develop karu next page mate to hu dirctly jump kari saku aena par mare pachi aagad ni screen repet nai karvi pade 
-
-const DEV_MODE = true;      // change to false (or delete this block) when finished
-// if (DEV_MODE) {
-//     intro_page.classList.add("hidden");
-//     level_page.classList.add("hidden");
-//     game_page.classList.remove("hidden");
-// }
-
-
-
 
 start_btn.addEventListener('click', function call(e) {
 
@@ -37,19 +24,15 @@ start_btn.addEventListener('click', function call(e) {
         return;
     }
 
-    // console.log(username);
-
     // classList is a property that lets JavaScript add or remove CSS classes on an HTML element while the page is running
-
 
     intro_page.classList.add("hidden");
     level_page.classList.remove("hidden");
 
     message.innerHTML = `${username}`;
-
-
 });
 
+// ======== LEVEL SELECT KARVA , level_name JE CHE TE EMPTY RAKHIYE KAMKE HAJU CODE LOAD NAI THAYO HOI ======
 
 const level_select = document.querySelector("#levels");
 let level_name = "";
@@ -57,6 +40,8 @@ let level_name = "";
 game_btn.addEventListener("click", (e) => {
 
     e.preventDefault();
+
+    // ====== time_left je tene use kaiyre che aahiye just level_name maa level_select ni value LIDHA PACHI BECAUSE time_left je che te kayo level che tena par depend kare , easy hoi to 30 sec , medium hoi to 25 sec , hard hoi to 20 sec 
 
     level_name = level_select.value;
     time_left = level[level_name].time;
@@ -67,6 +52,7 @@ game_btn.addEventListener("click", (e) => {
 
 })
 
+
 const start_the_game = document.querySelector("#start_the_game");
 
 let show_time = document.querySelector(".show_time");
@@ -76,8 +62,7 @@ const pause = document.querySelector("#pause");
 const reset = document.querySelector("#reset");
 
 
-// will hold the timer's "ticket number"
-// (outside functions, so every function can use it)
+// level naam no object banaviye because aema thi aapde level wise time , spawn_time , ne ketli time creature screeen par rei te aapde use karisu 
 const level = {
 
     easy: {
@@ -109,6 +94,7 @@ let is_paused = false;
 show_time.textContent = time_left;
 show_score.textContent = score;
 
+// fish_type ARRAY NI ANDAR BADHI FISH ,TEMNA SVG NO PATH NE TE KETLA POINTS AAPE TE DECIDE KARISU
 const fish_type = [
 
     {
@@ -124,6 +110,16 @@ const fish_type = [
     {
         name: "fish3",
         src: "images/fish3.svg",
+        points: 2
+    },
+    {
+        name: "fish4",
+        src: "images/fish4.svg",
+        points: 1
+    },
+    {
+        name: "fish5",
+        src: "images/fish5.svg",
         points: 2
     },
     {
@@ -163,33 +159,39 @@ const fish_type = [
     }
 ];
 
-
+// game_arena maa basically aapda creature spawn thase 
 const game_arena = document.querySelector(".game_play");
+// game pause kariye tyare game paused te message show karva mate
 const pause_message = document.querySelector("#pause_message");
 
-// screen 4 (scorecard)
+// scorecard ni details badhi store karva mate
 const score_page = document.querySelector(".score_page");
 const result_name = document.querySelector("#result_name");
 const result_level = document.querySelector("#result_level");
 const result_score = document.querySelector("#result_score");
 const play_again = document.querySelector("#play_again");
 
-// background music (put your file at sounds/bg_music.mp3)
+// background music start karva jyare aapde START THE GAME button dabaviye
 const bg_music = new Audio("sounds/bg_music.mp3");
-bg_music.loop = true;      // start again when the song ends
-bg_music.volume = 0.4;     // 0 = silent, 1 = full volume
+// bg_music.loop = true; ae music band thai pachi pachu restart kare loop ma rakhe basically
+bg_music.loop = true;
+bg_music.volume = 0.4;
+// bg_music.volume = 0.4; je che te volume decide kare 0 thi 1 vacche value hoi teni
 
-// short sounds (put the files in the sounds folder)
-const click_sound = new Audio("sounds/click.mp3");         // every button
-const end_sound = new Audio("sounds/game_over.mp3");       // when the scorecard opens
-let end_sound_timer = null;     // will stop the game over sound after 15 seconds
+// badha button par click karsu tyre sfx aapva
+const click_sound = new Audio("sounds/click.mp3");
+// game over ne scorecard aave tyare music aapva
+const end_sound = new Audio("sounds/game_over.mp3");
+let end_sound_timer = null;     // aana lidhe song 15 sec pachi band thai jase aeno logic niche aapelo che 
 
+
+// fish spwan karva noo aakho logic
 function spwan_fish() {
 
-    // 1. pick a random fish type
+    // random fish pick kare aapda fish_type object mathi
     const type = fish_type[Math.floor(Math.random() * fish_type.length)];
 
-    // 2. create the image element
+    // js DOM Ni madad thi object banave img no
     const fish = document.createElement("img");
 
     // 3. place it randomly, but only AFTER the image has loaded,
@@ -200,11 +202,11 @@ function spwan_fish() {
         fish.style.left = Math.random() * max_left + "px";
         fish.style.top = Math.random() * max_top + "px";
 
-        // now it is in its final place, so it can be shown
         fish.style.visibility = "visible";
+        // fish.style.visibility = "visible"; aa nai lakhiye to fish je che te spwan thai tyare 0.5 milisecond mate flick karti hati lag marti hati, because teni position fully load nai thati hati , aana lidhe fully load thai fish tyare pachi j screeen par batave atle problem slove thai aee
     });
 
-    // 4. clicking the fish: add its points, show the score, remove it
+    // jayare aapde fish par click kasru tyare tena points update thase , ae point aapde screen par batavsu aena pachi fish ne screen parthi remove kari desu
     fish.addEventListener("click", () => {
         score += type.points;
         show_score.textContent = score;
@@ -217,8 +219,7 @@ function spwan_fish() {
     fish.classList.add("fish");
     game_arena.appendChild(fish);
 
-    // 6. the fish vanishes by itself after stay_time milliseconds
-    //    (does nothing if the player already clicked it)
+    //   fish je che amuk perticluar time screen par rahya baad remove thai jaay
     setTimeout(() => {
         fish.remove();
     }, level[level_name].stay_time);
@@ -226,7 +227,7 @@ function spwan_fish() {
 
 // ================= SMALL HELPER FUNCTIONS =================
 
-// play (or continue) the music
+// play athava contiunue karava music neee
 function play_music() {
     bg_music.play().catch((err) => {
         console.log("music could not play:", err);    // e.g. wrong file path
@@ -241,20 +242,20 @@ function play_sound(sound) {
     });
 }
 
-// stop the music and rewind it to the beginning
+// music ne stop kare ne rewind kare start thi
 function stop_music() {
     bg_music.pause();
     bg_music.currentTime = 0;
 }
 
-// remove every fish that is currently on the screen
+// game pate aena pachi screen par jetli fish hoi tene remove kare
 function clear_fish() {
     game_arena.querySelectorAll(".fish").forEach((fish) => {
         fish.remove();
     });
 }
 
-// start both timers (the fish creator and the countdown)
+// spwan_timer ne count_timer ne start kare 
 function start_timers() {
     spawn_timer = setInterval(spwan_fish, level[level_name].spawn_time);
 
@@ -268,13 +269,13 @@ function start_timers() {
     }, 1000);
 }
 
-// stop both timers
+// banne timer ne stop kare
 function stop_timers() {
     clearInterval(count_timer);
     clearInterval(spawn_timer);
 }
 
-// time is over
+// time over thai tyare badhi condition apply karva
 function end_game() {
     stop_timers();
     clear_fish();
@@ -282,24 +283,23 @@ function end_game() {
     stop_music();
     play_sound(end_sound);       // scorecard sound
 
-    // stop the game over sound after 15 seconds (15000 ms)
+    // game over no sound 15 sec pachi band kare 
     clearTimeout(end_sound_timer);
     end_sound_timer = setTimeout(() => {
         end_sound.pause();
         end_sound.currentTime = 0;
     }, 15000);
 
-    // fill the scorecard with this game's result
+    // scorecard par result batava
     result_name.textContent = username;
     result_level.textContent = level_name.toUpperCase();
     result_score.textContent = score;
 
-    // switch screens: game -> scorecard
     game_page.classList.add("hidden");
     score_page.classList.remove("hidden");
 }
 
-// bring everything back to the starting state
+// game reset karva 
 function reset_game() {
     stop_timers();
     clear_fish();
@@ -338,15 +338,16 @@ pause.addEventListener("click", () => {
     if (!is_running) return;          // no game going on, nothing to pause
 
     if (!is_paused) {
-        // pause the game
+        // pause kare game ne
         stop_timers();
-        bg_music.pause();                  // pause only (no rewind), so RESUME continues the song
+        bg_music.pause();
+        // khali song pause thai jethi resume kariye atle song contiune thai
         clear_fish();
         pause_message.classList.remove("hidden");
         pause.textContent = "RESUME";
         is_paused = true;
     } else {
-        // resume the game
+        // resume karva game ne
         pause_message.classList.add("hidden");
         pause.textContent = "PAUSE";
         start_timers();
@@ -357,7 +358,7 @@ pause.addEventListener("click", () => {
 
 reset.addEventListener("click", reset_game);
 
-// PLAY AGAIN: go back to the first screen with a clean game
+// game reset karva
 play_again.addEventListener("click", () => {
 
     reset_game();                                         // score, time, timers, buttons
@@ -369,7 +370,7 @@ play_again.addEventListener("click", () => {
     intro_page.classList.remove("hidden");
 })
 
-// click sound on EVERY button of the game
+// game na badha button par SFX aapva
 document.querySelectorAll("button").forEach((btn) => {
     btn.addEventListener("click", () => {
         play_sound(click_sound);
