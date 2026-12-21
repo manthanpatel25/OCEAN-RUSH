@@ -112,7 +112,7 @@ body::before {
 
 /*  ========= FORM MATE CSS AAPVA */
 .user-input {
-    font-size: clamp(1.5rem, 5vw, 2rem);
+    font-size: clamp(1.3rem, 5vw, 2rem);
     display: flex;
     justify-content: center;
     align-items: center;
