@@ -59,7 +59,7 @@ You can pause or reset the game any time with the buttons below the game box.
 ## Credits
 
 - Music: "Pixelland" by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License (http://creativecommons.org/licenses/by/4.0/). [Source](https://youtu.be/HUCjaaQR6cs)
-- Music: ["The Nokia Tune, but It Breaks Everything"](https://youtu.be/x6M2x3FjIe8) by CHANNEL NAME
+- Music: ["The Nokia Tune, but It Breaks Everything"](https://youtu.be/x6M2x3FjIe8) by Pix
 - Sound effect: [Game Start](https://pixabay.com/sound-effects/film-special-effects-game-start-6104/) by plasterbrain (Freesound), via Pixabay
 - Pixel art images: [SVG Repo](https://www.svgrepo.com)
 - Background: [found on Pinterest](https://www.pinterest.com/pin/ocean-floor-animation-pixel-art-inspiration--113082640637350920/), original artist unknown
