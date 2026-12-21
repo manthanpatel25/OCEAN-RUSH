@@ -1,4 +1,4 @@
-# Ocean Rush
+# OCEAN RUSH
 
 A pixel art underwater arcade game built with HTML, CSS and vanilla JavaScript. Tap the sea creatures before the time runs out and score as many points as you can.
 
