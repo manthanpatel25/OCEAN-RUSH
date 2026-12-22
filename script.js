@@ -160,9 +160,13 @@ const fish_type = [
 ];
 
 // page load thay tyare j badhi fish ni image download kari le, jethi fish spawn thay tyare delay na thay
+// images ne object ma save kariye chiye, nahi to phone memory ma thi kadhi nakhe che
+const fish_images = {};
+
 fish_type.forEach((type) => {
     const img = new Image();
     img.src = type.src;
+    fish_images[type.name] = img;
 });
 
 // game_arena maa basically aapda creature spawn thase 
@@ -198,11 +202,12 @@ function spwan_fish() {
     const type = fish_type[Math.floor(Math.random() * fish_type.length)];
 
     // js DOM Ni madad thi object banave img no
-    const fish = document.createElement("img");
+    // preload kareli image ni copy banavi, aa image already download thayeli hoy che
+    const fish = fish_images[type.name].cloneNode();
 
     // 3. place it randomly, but only AFTER the image has loaded,
     //    because only then do we know its real height
-    fish.addEventListener("load", () => {
+    function place_fish() {
         const max_left = game_arena.clientWidth - fish.offsetWidth;
         const max_top = game_arena.clientHeight - fish.offsetHeight;
         fish.style.left = Math.random() * max_left + "px";
@@ -210,20 +215,26 @@ function spwan_fish() {
 
         fish.style.visibility = "visible";
         // fish.style.visibility = "visible"; aa nai lakhiye to fish je che te spwan thai tyare 0.5 milisecond mate flick karti hati lag marti hati, because teni position fully load nai thati hati , aana lidhe fully load thai fish tyare pachi j screeen par batave atle problem slove thai aee
-    });
+    }
+
+    // image haju load thati hoy to load thai pachi place karse
+    fish.addEventListener("load", place_fish);
 
     // jayare aapde fish par click kasru tyare tena points update thase , ae point aapde screen par batavsu aena pachi fish ne screen parthi remove kari desu
-    fish.addEventListener("click", () => {
+    fish.addEventListener("pointerdown", () => {
         score += type.points;
         show_score.textContent = score;
         fish.remove();
     });
 
-    // 5. set the picture and class, then put it in the game box
-    //    (the load listener above must exist BEFORE src is set)
-    fish.src = type.src;
+    // 5. class lagavi ne fish ne game box ma muki daiye
     fish.classList.add("fish");
     game_arena.appendChild(fish);
+
+    // image already loaded hoy to load event nai aave, etle direct position set kari daiye
+    if (fish.complete && fish.naturalWidth > 0) {
+        place_fish();
+    }
 
     //   fish je che amuk perticluar time screen par rahya baad remove thai jaay
     setTimeout(() => {
