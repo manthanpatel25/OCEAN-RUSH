@@ -185,8 +185,8 @@ const play_again = document.querySelector("#play_again");
 const bg_music = new Audio("sounds/bg_music.mp3");
 // bg_music.loop = true; ae music band thai pachi pachu restart kare loop ma rakhe basically
 bg_music.loop = true;
-bg_music.volume = 0.4;
-// bg_music.volume = 0.4; je che te volume decide kare 0 thi 1 vacche value hoi teni
+bg_music.volume = 0.25;
+// bg_music.volume = 0.25; je che te volume decide kare 0 thi 1 vacche value hoi teni
 
 // badha button par click karsu tyre sfx aapva
 const click_sound = new Audio("sounds/click.mp3");
@@ -194,8 +194,11 @@ const click_sound = new Audio("sounds/click.mp3");
 // fish par tap kariye tyare sound aapva, jethi user ne khabar pade ke tap count thayo
 const fish_click_sound = new Audio("sounds/fish_click.mp3");
 fish_click_sound.preload = "auto";
+fish_click_sound.volume = 0.3;
+
 // game over ne scorecard aave tyare music aapva
 const end_sound = new Audio("sounds/game_over.mp3");
+end_sound.volume = 0.3;
 let end_sound_timer = null;     // aana lidhe song 15 sec pachi band thai jase aeno logic niche aapelo che 
 
 
