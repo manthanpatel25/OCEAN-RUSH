@@ -31,7 +31,7 @@ You can pause or reset the game any time with the buttons below the game box.
 - 4 screens: name, level select, game and scorecard
 - 12 different creatures worth 1 to 5 points
 - Countdown timer, live score, pause, resume and reset
-- Background music, click sound and game over sound
+- Background music, button click sound, a sound when you tap a creature, and a game over sound
 - Responsive layout for phone and desktop screens
 
 ## Tech used
@@ -45,7 +45,7 @@ You can pause or reset the game any time with the buttons below the game box.
 
 - **Arrays and objects:** the creature list and the settings for each level
 - **DOM manipulation:** creating creature images in JavaScript and placing them at random positions
-- **Event handling:** clicks on buttons and on creatures
+- **Event handling:** clicks on buttons and taps on creatures
 - **Timers:** `setInterval` for the countdown and spawning, `setTimeout` for making creatures disappear
 - **Functions and state:** separate functions for start, pause, reset and game over, with flags to track the game state
 
@@ -55,13 +55,16 @@ You can pause or reset the game any time with the buttons below the game box.
 - **Creatures flashed in the top-left corner before jumping to their place.** I set them to `visibility: hidden` in CSS and made them visible only after they were positioned. I used `visibility` and not `display: none`, because a `display: none` element has no size to measure.
 - **The game crashed when the page loaded.** I was reading the level settings before the player had chosen a level, so I moved that step into the level button's click handler.
 - **Pause needed to stop two timers at once.** The countdown and the creature spawner each run on their own timer. I stored both timer ids and put start and stop into separate functions, so pause, resume, reset and game over can all reuse them.
-- **Creatures appeared late on mobile.** My background GIF was 13.5 MB, and on mobile data it delayed the small creature images, which were only downloaded the first time each one appeared. I replaced the GIF with a 1.6 MB animated WebP with the same look and loop, shrank the favicon and logo, and added a small preload loop in JavaScript so all the creature images download as soon as the page opens.
+- **Creatures appeared late on mobile.** My background GIF was 13.5 MB, and on mobile data it delayed the small creature images, which were only downloaded the first time each one appeared. I replaced the GIF with a 1.6 MB animated WebP with the same look and loop, shrank the favicon and logo, and added a small preload loop in JavaScript so all the creature images download as soon as the page opens. I also cut the two long music files down to the part the game actually plays, so they load much faster on mobile data.
+- **Some taps on creatures did not count on mobile.** The `click` event can get cancelled if the finger moves a little, so I changed it to `pointerdown`, which fires the moment the finger touches the screen. I also made the smallest creature size a bit bigger.
+- **Creatures jumped to a new place right after appearing.** After I started reusing the preloaded images, the position code ran twice for each creature (once straight away and once from the `load` event). I added a flag so each creature is placed only one time.
 
 ## Credits
 
 - Music: "Pixelland" by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License (http://creativecommons.org/licenses/by/4.0/). [Source](https://youtu.be/HUCjaaQR6cs)
 - Music: ["The Nokia Tune, but It Breaks Everything"](https://youtu.be/x6M2x3FjIe8) by Pix
 - Sound effect: [Game Start](https://pixabay.com/sound-effects/film-special-effects-game-start-6104/) by plasterbrain (Freesound), via Pixabay
+- Sound effect: [90s Game UI 6](https://pixabay.com/sound-effects/film-special-effects-90s-game-ui-6-185099/) by floraphonic, via Pixabay (also used for the creature tap sound)
 - Pixel art images: [SVG Repo](https://www.svgrepo.com)
 - Background: [found on Pinterest](https://www.pinterest.com/pin/ocean-floor-animation-pixel-art-inspiration--113082640637350920/), original artist unknown
 
