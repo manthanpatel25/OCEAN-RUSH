@@ -207,7 +207,12 @@ function spwan_fish() {
 
     // 3. place it randomly, but only AFTER the image has loaded,
     //    because only then do we know its real height
+    let is_placed = false;   // fish ek j var place thay te mate, nahi to load event ne lidhe biji var position change thay
+    
     function place_fish() {
+        if (is_placed) return;
+        is_placed = true;
+
         const max_left = game_arena.clientWidth - fish.offsetWidth;
         const max_top = game_arena.clientHeight - fish.offsetHeight;
         fish.style.left = Math.random() * max_left + "px";
