@@ -327,6 +327,17 @@ option {
     opacity: 0.7;
 }
 
+.partation{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.mini_tital{
+     margin-top: 20px;
+}
+
 /* ===== TIME NE SCORE PROPER NAI AAVTU HATU NANI SCREEN MA ATLE AENA MATE AA MEDIA QUERY */
 @media screen and (max-width : 350px) {
 
