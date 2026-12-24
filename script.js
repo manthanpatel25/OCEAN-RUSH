@@ -190,6 +190,10 @@ bg_music.volume = 0.4;
 
 // badha button par click karsu tyre sfx aapva
 const click_sound = new Audio("sounds/click.mp3");
+
+// fish par tap kariye tyare sound aapva, jethi user ne khabar pade ke tap count thayo
+const fish_click_sound = new Audio("sounds/fish_click.mp3");
+fish_click_sound.preload = "auto";
 // game over ne scorecard aave tyare music aapva
 const end_sound = new Audio("sounds/game_over.mp3");
 let end_sound_timer = null;     // aana lidhe song 15 sec pachi band thai jase aeno logic niche aapelo che 
@@ -227,6 +231,7 @@ function spwan_fish() {
 
     // jayare aapde fish par click kasru tyare tena points update thase , ae point aapde screen par batavsu aena pachi fish ne screen parthi remove kari desu
     fish.addEventListener("pointerdown", () => {
+        play_sound(fish_click_sound);
         score += type.points;
         show_score.textContent = score;
         fish.remove();
