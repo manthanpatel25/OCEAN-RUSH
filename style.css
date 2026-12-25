@@ -351,6 +351,6 @@ option {
 @media screen and (max-height: 680px) {
     .game_play {
 
-        height: clamp(100px, 70vh, 40rem);
+        height: clamp(100px, 70vh, 35rem);
     }
 }
